@@ -204,8 +204,8 @@ describe("listLoginShellCandidates", () => {
 describe("mergePathEntries", () => {
   it("prefers login-shell PATH entries and keeps inherited extras", () => {
     expect(
-      mergePathEntries("/opt/homebrew/bin:/usr/bin", "/Users/test/.local/bin:/usr/bin", "darwin"),
-    ).toBe("/opt/homebrew/bin:/usr/bin:/Users/test/.local/bin");
+      mergePathEntries("/opt/homebrew/bin:/usr/bin", "/Users/user/.local/bin:/usr/bin", "darwin"),
+    ).toBe("/opt/homebrew/bin:/usr/bin:/Users/user/.local/bin");
   });
 
   it("uses the platform-specific delimiter", () => {
@@ -225,11 +225,11 @@ describe("readEnvironmentFromWindowsShell", () => {
       ) => string
     >(
       () =>
-        "__T3CODE_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__T3CODE_ENV_PATH_END__\n",
+        "__T3CODE_ENV_PATH_START__\nC:\\Users\\username\\AppData\\Roaming\\npm\n__T3CODE_ENV_PATH_END__\n",
     );
 
     expect(readEnvironmentFromWindowsShell(["PATH"], execFile)).toEqual({
-      PATH: "C:\\Users\\testuser\\AppData\\Roaming\\npm",
+      PATH: "C:\\Users\\username\\AppData\\Roaming\\npm",
     });
     expect(execFile).toHaveBeenCalledWith(
       "pwsh.exe",
@@ -247,11 +247,11 @@ describe("readEnvironmentFromWindowsShell", () => {
       ) => string
     >(
       () =>
-        "__T3CODE_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__T3CODE_ENV_FNM_DIR_END__\r\n",
+        "__T3CODE_ENV_FNM_DIR_START__\r\nC:\\Users\\username\\AppData\\Roaming\\fnm\r\n__T3CODE_ENV_FNM_DIR_END__\r\n",
     );
 
     expect(readEnvironmentFromWindowsShell(["FNM_DIR"], execFile)).toEqual({
-      FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm",
+      FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm",
     });
   });
 
@@ -307,12 +307,12 @@ describe("mergePathValues", () => {
   it("dedupes case-insensitively on Windows while preserving preferred order", () => {
     expect(
       mergePathValues(
-        'C:\\Users\\testuser\\AppData\\Roaming\\npm;"C:\\Program Files\\nodejs"',
-        "c:\\users\\testuser\\appdata\\roaming\\npm;C:\\Windows\\System32",
+        'C:\\Users\\username\\AppData\\Roaming\\npm;"C:\\Program Files\\nodejs"',
+        "c:\\users\\username\\appdata\\roaming\\npm;C:\\Windows\\System32",
         "win32",
       ),
     ).toBe(
-      'C:\\Users\\testuser\\AppData\\Roaming\\npm;"C:\\Program Files\\nodejs";C:\\Windows\\System32',
+      'C:\\Users\\username\\AppData\\Roaming\\npm;"C:\\Program Files\\nodejs";C:\\Windows\\System32',
     );
   });
 
@@ -327,18 +327,18 @@ describe("resolveKnownWindowsCliDirs", () => {
   it("returns known Windows CLI install directories in priority order", () => {
     expect(
       resolveKnownWindowsCliDirs({
-        APPDATA: "C:\\Users\\testuser\\AppData\\Roaming",
-        LOCALAPPDATA: "C:\\Users\\testuser\\AppData\\Local",
-        USERPROFILE: "C:\\Users\\testuser",
+        APPDATA: "C:\\Users\\username\\AppData\\Roaming",
+        LOCALAPPDATA: "C:\\Users\\username\\AppData\\Local",
+        USERPROFILE: "C:\\Users\\username",
       }),
     ).toEqual([
-      "C:\\Users\\testuser\\AppData\\Roaming\\npm",
-      "C:\\Users\\testuser\\AppData\\Local\\Programs\\nodejs",
-      "C:\\Users\\testuser\\AppData\\Local\\Volta\\bin",
-      "C:\\Users\\testuser\\AppData\\Local\\pnpm",
-      "C:\\Users\\testuser\\AppData\\Local\\cursor-agent",
-      "C:\\Users\\testuser\\.bun\\bin",
-      "C:\\Users\\testuser\\scoop\\shims",
+      "C:\\Users\\username\\AppData\\Roaming\\npm",
+      "C:\\Users\\username\\AppData\\Local\\Programs\\nodejs",
+      "C:\\Users\\username\\AppData\\Local\\Volta\\bin",
+      "C:\\Users\\username\\AppData\\Local\\pnpm",
+      "C:\\Users\\username\\AppData\\Local\\cursor-agent",
+      "C:\\Users\\username\\.bun\\bin",
+      "C:\\Users\\username\\scoop\\shims",
     ]);
   });
 });
@@ -412,24 +412,24 @@ effectIt.layer(NodeServices.layer)("resolveSpawnCommand", (it) => {
     Effect.gen(function* () {
       let resolvedEnvironment: NodeJS.ProcessEnv | undefined;
       yield* resolveSpawnCommand("codex", ["app-server"], {
-        env: { CODEX_HOME: "C:\\Users\\tester\\.codex" },
+        env: { CODEX_HOME: "C:\\Users\\runner\\.codex" },
         extendEnv: true,
       }).pipe(
         Effect.provideService(HostProcessPlatform, "win32"),
         Effect.provideService(HostProcessEnvironment, {
-          PATH: "C:\\Users\\tester\\AppData\\Roaming\\npm",
+          PATH: "C:\\Users\\runner\\AppData\\Roaming\\npm",
           PATHEXT: ".COM;.EXE;.BAT;.CMD",
         }),
         Effect.provideService(SpawnExecutableResolution, (_command, _platform, env) => {
           resolvedEnvironment = env;
-          return "C:\\Users\\tester\\AppData\\Roaming\\npm\\codex.cmd";
+          return "C:\\Users\\runner\\AppData\\Roaming\\npm\\codex.cmd";
         }),
       );
 
       expect(resolvedEnvironment).toEqual({
-        PATH: "C:\\Users\\tester\\AppData\\Roaming\\npm",
+        PATH: "C:\\Users\\runner\\AppData\\Roaming\\npm",
         PATHEXT: ".COM;.EXE;.BAT;.CMD",
-        CODEX_HOME: "C:\\Users\\tester\\.codex",
+        CODEX_HOME: "C:\\Users\\runner\\.codex",
       });
     }),
   );
@@ -464,22 +464,22 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
         yield* withWindowsEnvironmentMocks(
           resolveWindowsEnvironment({
             PATH: "C:\\Windows\\System32",
-            APPDATA: "C:\\Users\\testuser\\AppData\\Roaming",
-            LOCALAPPDATA: "C:\\Users\\testuser\\AppData\\Local",
-            USERPROFILE: "C:\\Users\\testuser",
+            APPDATA: "C:\\Users\\username\\AppData\\Roaming",
+            LOCALAPPDATA: "C:\\Users\\username\\AppData\\Local",
+            USERPROFILE: "C:\\Users\\username",
           }),
           readEnvironment,
           commandAvailable,
         ),
       ).toEqual({
         PATH: [
-          "C:\\Users\\testuser\\AppData\\Roaming\\npm",
-          "C:\\Users\\testuser\\AppData\\Local\\Programs\\nodejs",
-          "C:\\Users\\testuser\\AppData\\Local\\Volta\\bin",
-          "C:\\Users\\testuser\\AppData\\Local\\pnpm",
-          "C:\\Users\\testuser\\AppData\\Local\\cursor-agent",
-          "C:\\Users\\testuser\\.bun\\bin",
-          "C:\\Users\\testuser\\scoop\\shims",
+          "C:\\Users\\username\\AppData\\Roaming\\npm",
+          "C:\\Users\\username\\AppData\\Local\\Programs\\nodejs",
+          "C:\\Users\\username\\AppData\\Local\\Volta\\bin",
+          "C:\\Users\\username\\AppData\\Local\\pnpm",
+          "C:\\Users\\username\\AppData\\Local\\cursor-agent",
+          "C:\\Users\\username\\.bun\\bin",
+          "C:\\Users\\username\\scoop\\shims",
           "C:\\Shell\\Bin",
           "C:\\Windows\\System32",
         ].join(";"),
@@ -500,8 +500,8 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
           options?.loadProfile
             ? {
                 PATH: "C:\\Profile\\Node;C:\\Windows\\System32",
-                FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm",
-                FNM_MULTISHELL_PATH: "C:\\Users\\testuser\\AppData\\Local\\fnm_multishells\\123",
+                FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm",
+                FNM_MULTISHELL_PATH: "C:\\Users\\username\\AppData\\Local\\fnm_multishells\\123",
               }
             : { PATH: "C:\\Shell\\Bin;C:\\Windows\\System32" },
       );
@@ -511,9 +511,9 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
         yield* withWindowsEnvironmentMocks(
           resolveWindowsEnvironment({
             PATH: "C:\\Windows\\System32",
-            APPDATA: "C:\\Users\\testuser\\AppData\\Roaming",
-            LOCALAPPDATA: "C:\\Users\\testuser\\AppData\\Local",
-            USERPROFILE: "C:\\Users\\testuser",
+            APPDATA: "C:\\Users\\username\\AppData\\Roaming",
+            LOCALAPPDATA: "C:\\Users\\username\\AppData\\Local",
+            USERPROFILE: "C:\\Users\\username",
           }),
           readEnvironment,
           commandAvailable,
@@ -522,17 +522,17 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
         PATH: [
           "C:\\Profile\\Node",
           "C:\\Windows\\System32",
-          "C:\\Users\\testuser\\AppData\\Roaming\\npm",
-          "C:\\Users\\testuser\\AppData\\Local\\Programs\\nodejs",
-          "C:\\Users\\testuser\\AppData\\Local\\Volta\\bin",
-          "C:\\Users\\testuser\\AppData\\Local\\pnpm",
-          "C:\\Users\\testuser\\AppData\\Local\\cursor-agent",
-          "C:\\Users\\testuser\\.bun\\bin",
-          "C:\\Users\\testuser\\scoop\\shims",
+          "C:\\Users\\username\\AppData\\Roaming\\npm",
+          "C:\\Users\\username\\AppData\\Local\\Programs\\nodejs",
+          "C:\\Users\\username\\AppData\\Local\\Volta\\bin",
+          "C:\\Users\\username\\AppData\\Local\\pnpm",
+          "C:\\Users\\username\\AppData\\Local\\cursor-agent",
+          "C:\\Users\\username\\.bun\\bin",
+          "C:\\Users\\username\\scoop\\shims",
           "C:\\Shell\\Bin",
         ].join(";"),
-        FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm",
-        FNM_MULTISHELL_PATH: "C:\\Users\\testuser\\AppData\\Local\\fnm_multishells\\123",
+        FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm",
+        FNM_MULTISHELL_PATH: "C:\\Users\\username\\AppData\\Local\\fnm_multishells\\123",
       });
       expect(readEnvironment).toHaveBeenNthCalledWith(1, ["PATH"], { loadProfile: false });
       expect(readEnvironment).toHaveBeenNthCalledWith(
@@ -550,7 +550,7 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
     Effect.gen(function* () {
       const readEnvironment = vi.fn(
         (_names: ReadonlyArray<string>, options?: { loadProfile?: boolean }) =>
-          options?.loadProfile ? { FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm" } : {},
+          options?.loadProfile ? { FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm" } : {},
       );
       const commandAvailable = vi.fn(() => Effect.succeed(false));
 
@@ -558,20 +558,20 @@ effectIt.layer(NodeServices.layer)("resolveWindowsEnvironment", (it) => {
         yield* withWindowsEnvironmentMocks(
           resolveWindowsEnvironment({
             PATH: "C:\\Windows\\System32",
-            APPDATA: "C:\\Users\\testuser\\AppData\\Roaming",
-            USERPROFILE: "C:\\Users\\testuser",
+            APPDATA: "C:\\Users\\username\\AppData\\Roaming",
+            USERPROFILE: "C:\\Users\\username",
           }),
           readEnvironment,
           commandAvailable,
         ),
       ).toEqual({
         PATH: [
-          "C:\\Users\\testuser\\AppData\\Roaming\\npm",
-          "C:\\Users\\testuser\\.bun\\bin",
-          "C:\\Users\\testuser\\scoop\\shims",
+          "C:\\Users\\username\\AppData\\Roaming\\npm",
+          "C:\\Users\\username\\.bun\\bin",
+          "C:\\Users\\username\\scoop\\shims",
           "C:\\Windows\\System32",
         ].join(";"),
-        FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm",
+        FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm",
       });
       expect(commandAvailable).toHaveBeenCalledTimes(1);
     }),

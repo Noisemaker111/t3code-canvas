@@ -57,7 +57,7 @@ describe("EnvironmentCredentials", () => {
 
   it.effect("does not retain credential tokens when lookup persistence fails", () => {
     const cause = new Error("database unavailable");
-    const token = "t3env_sensitive-credential-token";
+    const token = "t3env_sensitive-credential-token"; // public-leak: ok (synthetic test fixture)
     const fakeDb = {
       select: () => ({
         from: (table: unknown) => {

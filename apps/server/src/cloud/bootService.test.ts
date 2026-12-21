@@ -90,10 +90,10 @@ const makeTestContext = Effect.fn("test.makeTestContext")(function* () {
 it("renders a systemd unit with absolute paths and append-mode logging", () => {
   const unit = BootService.renderBootServiceUnit({
     nodePath: "/usr/local/bin/node",
-    t3EntryPath: "/home/theo/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs",
-    baseDir: "/home/theo/.t3",
-    logPath: "/home/theo/.t3/userdata/logs/boot-service.log",
-    unitPath: "/home/theo/.config/systemd/user/t3code.service",
+    t3EntryPath: "/home/user/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs",
+    baseDir: "/home/user/.t3",
+    logPath: "/home/user/.t3/userdata/logs/boot-service.log",
+    unitPath: "/home/user/.config/systemd/user/t3code.service",
   });
 
   assert.equal(
@@ -107,12 +107,12 @@ it("renders a systemd unit with absolute paths and append-mode logging", () => {
       "[Service]",
       "Type=simple",
       "WorkingDirectory=%h",
-      "Environment=T3CODE_HOME=/home/theo/.t3",
-      "ExecStart=/usr/local/bin/node /home/theo/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs serve",
+      "Environment=T3CODE_HOME=/home/user/.t3",
+      "ExecStart=/usr/local/bin/node /home/user/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs serve",
       "Restart=always",
       "RestartSec=5",
-      "StandardOutput=append:/home/theo/.t3/userdata/logs/boot-service.log",
-      "StandardError=append:/home/theo/.t3/userdata/logs/boot-service.log",
+      "StandardOutput=append:/home/user/.t3/userdata/logs/boot-service.log",
+      "StandardError=append:/home/user/.t3/userdata/logs/boot-service.log",
       "",
       "[Install]",
       "WantedBy=default.target",
@@ -143,28 +143,28 @@ it("quotes systemd values containing spaces and escapes percent specifiers", () 
 
 it("flags package-manager cache entry points as ephemeral", () => {
   assert.isTrue(
-    BootService.isEphemeralCacheEntry("/home/theo/.npm/_npx/abc123/node_modules/t3/dist/bin.mjs"),
+    BootService.isEphemeralCacheEntry("/home/user/.npm/_npx/abc123/node_modules/t3/dist/bin.mjs"),
   );
   assert.isTrue(
-    BootService.isEphemeralCacheEntry("C:\\Users\\theo\\AppData\\npm-cache\\_npx\\abc\\bin.mjs"),
+    BootService.isEphemeralCacheEntry("C:\\Users\\user\\AppData\\npm-cache\\_npx\\abc\\bin.mjs"),
   );
   assert.isTrue(
     BootService.isEphemeralCacheEntry(
-      "/home/theo/.cache/pnpm/dlx/abc/node_modules/t3/dist/bin.mjs",
+      "/home/user/.cache/pnpm/dlx/abc/node_modules/t3/dist/bin.mjs",
     ),
   );
   assert.isTrue(
-    BootService.isEphemeralCacheEntry("/home/theo/.bun/install/cache/t3@0.0.27/dist/bin.mjs"),
+    BootService.isEphemeralCacheEntry("/home/user/.bun/install/cache/t3@0.0.27/dist/bin.mjs"),
   );
   assert.isFalse(BootService.isEphemeralCacheEntry("/usr/local/lib/node_modules/t3/dist/bin.mjs"));
   assert.isFalse(
     BootService.isEphemeralCacheEntry(
-      "/home/theo/dev/pnpm/dlx-tools/t3/node_modules/t3/dist/bin.mjs",
+      "/home/user/dev/pnpm/dlx-tools/t3/node_modules/t3/dist/bin.mjs",
     ),
   );
   assert.isFalse(
     BootService.isEphemeralCacheEntry(
-      "/home/theo/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs",
+      "/home/user/.t3/runtime/versions/0.0.27/node_modules/t3/dist/bin.mjs",
     ),
   );
 });
@@ -225,7 +225,7 @@ it.layer(NodeServices.layer)("BootService", (it) => {
         baseDir: dirs.baseDir,
         logsDir: dirs.logsDir,
         cliVersion: "0.0.27",
-        host: makeHost("/home/theo/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
+        host: makeHost("/home/user/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
       }).pipe(Effect.provide(makeRecordingRunnerLayer(commands)), provideHostRefs(dirs.home));
 
       const plan = yield* service.install;
@@ -252,7 +252,7 @@ it.layer(NodeServices.layer)("BootService", (it) => {
         baseDir: dirs.baseDir,
         logsDir: dirs.logsDir,
         cliVersion: "0.0.27",
-        host: makeHost("/home/theo/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
+        host: makeHost("/home/user/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
       }).pipe(Effect.provide(makeRecordingRunnerLayer(commands)), provideHostRefs(dirs.home));
 
       const plan = yield* service.install;
@@ -296,7 +296,7 @@ it.layer(NodeServices.layer)("BootService", (it) => {
         baseDir: dirs.baseDir,
         logsDir: dirs.logsDir,
         cliVersion: "0.0.27",
-        host: makeHost("/home/theo/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
+        host: makeHost("/home/user/.npm/_npx/abc/node_modules/t3/dist/bin.mjs"),
       }).pipe(
         Effect.provide(makeRecordingRunnerLayer(commands, { failCommand: "npm" })),
         provideHostRefs(dirs.home),

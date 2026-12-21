@@ -14,7 +14,7 @@ describe("normalizeSecureRelayUrl", () => {
 
   it.each([
     "http://relay.example.test",
-    "https://user:password@relay.example.test",
+    "https://user:password@relay.example.test", // public-leak: ok (synthetic test fixture)
     "https://relay.example.test/path",
     "https://relay.example.test?query=value",
     "https://relay.example.test#fragment",

@@ -156,8 +156,8 @@ describe("parseToolchainReport", () => {
 
 describe("parseNodePath", () => {
   it("extracts the absolute node path from a nodePath: line", () => {
-    const stdout = "nodePath:/home/josh/.nvm/versions/node/v22.16.0/bin/node";
-    expect(parseNodePath(stdout)).toBe("/home/josh/.nvm/versions/node/v22.16.0/bin/node");
+    const stdout = "nodePath:/home/user/.nvm/versions/node/v22.16.0/bin/node";
+    expect(parseNodePath(stdout)).toBe("/home/user/.nvm/versions/node/v22.16.0/bin/node");
   });
 
   it("returns null when node was not found (empty value after prefix)", () => {
@@ -199,7 +199,7 @@ describe("parseNodeVersion", () => {
 
 describe("parseResolvedPath", () => {
   it("preserves spaces and apostrophes in the resolved login-shell PATH", () => {
-    const resolvedPath = "/home/test user/bin:/opt/test's tools/bin:/usr/bin:/bin";
+    const resolvedPath = "/home/node user/bin:/opt/test's tools/bin:/usr/bin:/bin";
     expect(parseResolvedPath(`nodePath:/usr/bin/node\nresolvedPath:${resolvedPath}\n`)).toBe(
       resolvedPath,
     );

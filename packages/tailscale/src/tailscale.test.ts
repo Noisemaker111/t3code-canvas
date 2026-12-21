@@ -25,8 +25,8 @@ import {
 } from "./tailscale.ts";
 
 const encoder = new TextEncoder();
-const tailscaleStatusJson = `{"Self":{"DNSName":"desktop.tail.ts.net.","TailscaleIPs":["100.100.100.100","fd7a:115c:a1e0::1","192.168.1.20"]}}`;
-const tailscaleStatusWithSingleIpJson = `{"Self":{"DNSName":"desktop.tail.ts.net.","TailscaleIPs":["100.90.1.2"]}}`;
+const tailscaleStatusJson = `{"Self":{"DNSName":"desktop.tailnet.example.","TailscaleIPs":["100.100.100.100","fd7a:115c:a1e0::1","192.168.1.20"]}}`; // public-leak: ok (tailnet address shape under test)
+const tailscaleStatusWithSingleIpJson = `{"Self":{"DNSName":"desktop.tailnet.example.","TailscaleIPs":["100.90.1.2"]}}`; // public-leak: ok (tailnet address shape under test)
 
 function mockHandle(result: { stdout?: string; stderr?: string; code?: number }) {
   return ChildProcessSpawner.makeHandle({
@@ -81,8 +81,8 @@ function mockSpawnerLayer(
 describe("tailscale", () => {
   it.effect("detects Tailnet IPv4 addresses", () =>
     Effect.sync(() => {
-      assert.equal(isTailscaleIpv4Address("100.64.0.1"), true);
-      assert.equal(isTailscaleIpv4Address("100.127.255.254"), true);
+      assert.equal(isTailscaleIpv4Address("100.64.0.1"), true); // public-leak: ok (tailnet address shape under test)
+      assert.equal(isTailscaleIpv4Address("100.127.255.254"), true); // public-leak: ok (tailnet address shape under test)
       assert.equal(isTailscaleIpv4Address("100.128.0.1"), false);
       assert.equal(isTailscaleIpv4Address("192.168.1.44"), false);
     }),
@@ -91,7 +91,7 @@ describe("tailscale", () => {
   it.effect("parses MagicDNS names from tailscale status", () =>
     Effect.gen(function* () {
       const dnsName = yield* parseTailscaleMagicDnsName(tailscaleStatusJson);
-      assert.equal(dnsName, "desktop.tail.ts.net");
+      assert.equal(dnsName, "desktop.tailnet.example");
       assert.equal(yield* parseTailscaleMagicDnsName("{}"), null);
     }),
   );
@@ -100,8 +100,8 @@ describe("tailscale", () => {
     Effect.gen(function* () {
       const status = yield* parseTailscaleStatus(tailscaleStatusJson);
       assert.deepEqual(status, {
-        magicDnsName: "desktop.tail.ts.net",
-        tailnetIpv4Addresses: ["100.100.100.100"],
+        magicDnsName: "desktop.tailnet.example",
+        tailnetIpv4Addresses: ["100.100.100.100"], // public-leak: ok (tailnet address shape under test)
       });
     }),
   );
@@ -120,12 +120,12 @@ describe("tailscale", () => {
   it.effect("builds clean HTTPS base URLs", () =>
     Effect.sync(() => {
       assert.equal(
-        buildTailscaleHttpsBaseUrl({ magicDnsName: "desktop.tail.ts.net" }),
-        "https://desktop.tail.ts.net/",
+        buildTailscaleHttpsBaseUrl({ magicDnsName: "desktop.tailnet.example" }),
+        "https://desktop.tailnet.example/",
       );
       assert.equal(
-        buildTailscaleHttpsBaseUrl({ magicDnsName: "desktop.tail.ts.net", servePort: 8443 }),
-        "https://desktop.tail.ts.net:8443/",
+        buildTailscaleHttpsBaseUrl({ magicDnsName: "desktop.tailnet.example", servePort: 8443 }),
+        "https://desktop.tailnet.example:8443/",
       );
     }),
   );
@@ -142,8 +142,8 @@ describe("tailscale", () => {
     return Effect.gen(function* () {
       const status = yield* readTailscaleStatus.pipe(Effect.provide(layer));
       assert.deepEqual(status, {
-        magicDnsName: "desktop.tail.ts.net",
-        tailnetIpv4Addresses: ["100.90.1.2"],
+        magicDnsName: "desktop.tailnet.example",
+        tailnetIpv4Addresses: ["100.90.1.2"], // public-leak: ok (tailnet address shape under test)
       });
     });
   });

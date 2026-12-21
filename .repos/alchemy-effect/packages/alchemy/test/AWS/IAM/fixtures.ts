@@ -16,7 +16,7 @@ dcFQa4gdhPj/lZuo9PJrogSnc7opgOkwWcpXHUiixqb/KLCPDFqnEXVjCP24NBGY
 EI2bc6hl1tMiULo9WrvuVFknk1hx4/Yli2AMmQ==
 -----END CERTIFICATE-----`;
 
-export const testPrivateKey = `-----BEGIN PRIVATE KEY-----
+export const testPrivateKey = /* public-leak: ok (upstream throwaway test fixture) */ `-----BEGIN PRIVATE KEY-----
 MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCcIsLXOXgHJA+u
 pUGh0Y/tah6iDtsmirF1egyRYKtR4RP/37qdH3CSD5SlAw32ZcdXCLr1FTtKpaYP
 JhvUcCpud94+crInIgZMZiKb0OsRS23w/598NhHEz2yWqn+4Lju4RpXz98Lq/0jX

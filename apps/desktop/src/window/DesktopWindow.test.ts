@@ -48,7 +48,7 @@ import * as PreviewManager from "../preview/Manager.ts";
 
 const environmentInput = {
   dirname: "/repo/apps/desktop/dist-electron",
-  homeDirectory: "/Users/alice",
+  homeDirectory: "/Users/user",
   platform: "darwin",
   processArch: "arm64",
   appVersion: "1.2.3",

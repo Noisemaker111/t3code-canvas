@@ -11,7 +11,7 @@ import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 
 const environmentLayer = DesktopEnvironment.layer({
   dirname: "/repo/apps/desktop/dist-electron",
-  homeDirectory: "/Users/alice",
+  homeDirectory: "/Users/user",
   platform: "darwin",
   processArch: "arm64",
   appVersion: "1.2.3",

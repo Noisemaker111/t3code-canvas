@@ -23,8 +23,8 @@ const unusedTailscaleExternalServicesLayer = Layer.mergeAll(
 
 describe("tailscale endpoint provider", () => {
   it("detects Tailnet IPv4 addresses", () => {
-    assert.equal(isTailscaleIpv4Address("100.64.0.1"), true);
-    assert.equal(isTailscaleIpv4Address("100.127.255.254"), true);
+    assert.equal(isTailscaleIpv4Address("100.64.0.1"), true); // public-leak: ok (tailnet address shape under test)
+    assert.equal(isTailscaleIpv4Address("100.127.255.254"), true); // public-leak: ok (tailnet address shape under test)
     assert.equal(isTailscaleIpv4Address("100.128.0.1"), false);
     assert.equal(isTailscaleIpv4Address("192.168.1.44"), false);
   });
@@ -32,9 +32,9 @@ describe("tailscale endpoint provider", () => {
   it.effect("parses MagicDNS names from tailscale status", () =>
     Effect.gen(function* () {
       const dnsName = yield* parseTailscaleMagicDnsName(
-        `{"Self":{"DNSName":"desktop.tail.ts.net."}}`,
+        `{"Self":{"DNSName":"desktop.tailnet.example."}}`,
       );
-      assert.equal(dnsName, "desktop.tail.ts.net");
+      assert.equal(dnsName, "desktop.tailnet.example");
       assert.equal(yield* parseTailscaleMagicDnsName("{}"), null);
       const malformed = yield* Effect.result(parseTailscaleMagicDnsName("not-json"));
       assert.isTrue(malformed._tag === "Failure");
@@ -48,20 +48,20 @@ describe("tailscale endpoint provider", () => {
         networkInterfaces: {
           tailscale0: [
             {
-              address: "100.100.100.100",
+              address: "100.100.100.100", // public-leak: ok (tailnet address shape under test)
               family: "IPv4",
               internal: false,
               netmask: "255.192.0.0",
-              cidr: "100.100.100.100/10",
+              cidr: "100.100.100.100/10", // public-leak: ok (tailnet address shape under test)
               mac: "00:00:00:00:00:00",
             },
           ],
         },
-        statusJson: `{"Self":{"DNSName":"desktop.tail.ts.net."}}`,
+        statusJson: `{"Self":{"DNSName":"desktop.tailnet.example."}}`,
       });
       assert.deepEqual(endpoints, [
         {
-          id: "tailscale-ip:http://100.100.100.100:3773",
+          id: "tailscale-ip:http://100.100.100.100:3773", // public-leak: ok (tailnet address shape under test)
           label: "Tailscale IP",
           provider: {
             id: "tailscale",
@@ -69,8 +69,8 @@ describe("tailscale endpoint provider", () => {
             kind: "private-network",
             isAddon: true,
           },
-          httpBaseUrl: "http://100.100.100.100:3773/",
-          wsBaseUrl: "ws://100.100.100.100:3773/",
+          httpBaseUrl: "http://100.100.100.100:3773/", // public-leak: ok (tailnet address shape under test)
+          wsBaseUrl: "ws://100.100.100.100:3773/", // public-leak: ok (tailnet address shape under test)
           reachability: "private-network",
           compatibility: {
             hostedHttpsApp: "mixed-content-blocked",
@@ -81,7 +81,7 @@ describe("tailscale endpoint provider", () => {
           description: "Reachable from devices on the same Tailnet.",
         },
         {
-          id: "tailscale-magicdns:https://desktop.tail.ts.net/",
+          id: "tailscale-magicdns:https://desktop.tailnet.example/",
           label: "Tailscale HTTPS",
           provider: {
             id: "tailscale",
@@ -89,8 +89,8 @@ describe("tailscale endpoint provider", () => {
             kind: "private-network",
             isAddon: true,
           },
-          httpBaseUrl: "https://desktop.tail.ts.net/",
-          wsBaseUrl: "wss://desktop.tail.ts.net/",
+          httpBaseUrl: "https://desktop.tailnet.example/",
+          wsBaseUrl: "wss://desktop.tailnet.example/",
           reachability: "private-network",
           compatibility: {
             hostedHttpsApp: "requires-configuration",
@@ -112,13 +112,13 @@ describe("tailscale endpoint provider", () => {
         networkInterfaces: {},
         readMagicDnsName: Effect.sync(() => {
           readerCalls += 1;
-          return "desktop.tail.ts.net";
+          return "desktop.tailnet.example";
         }),
       });
       assert.equal(readerCalls, 1);
       assert.deepEqual(
         endpoints.map((endpoint) => endpoint.httpBaseUrl),
-        ["https://desktop.tail.ts.net/"],
+        ["https://desktop.tailnet.example/"],
       );
     }).pipe(Effect.provide(unusedTailscaleExternalServicesLayer)),
   );
@@ -130,13 +130,13 @@ describe("tailscale endpoint provider", () => {
         const endpoints = yield* resolveTailscaleAdvertisedEndpoints({
           port: 3773,
           networkInterfaces: {},
-          statusJson: `{"Self":{"DNSName":"desktop.tail.ts.net."}}`,
+          statusJson: `{"Self":{"DNSName":"desktop.tailnet.example."}}`,
           serveEnabled: true,
           probe: () => Effect.succeed(true),
         });
         assert.deepEqual(endpoints, [
           {
-            id: "tailscale-magicdns:https://desktop.tail.ts.net/",
+            id: "tailscale-magicdns:https://desktop.tailnet.example/",
             label: "Tailscale HTTPS",
             provider: {
               id: "tailscale",
@@ -144,8 +144,8 @@ describe("tailscale endpoint provider", () => {
               kind: "private-network",
               isAddon: true,
             },
-            httpBaseUrl: "https://desktop.tail.ts.net/",
-            wsBaseUrl: "wss://desktop.tail.ts.net/",
+            httpBaseUrl: "https://desktop.tailnet.example/",
+            wsBaseUrl: "wss://desktop.tailnet.example/",
             reachability: "private-network",
             compatibility: {
               hostedHttpsApp: "compatible",

@@ -18,7 +18,7 @@ import * as DesktopWindow from "./DesktopWindow.ts";
 
 const environmentInput = {
   dirname: "/repo/apps/desktop/dist-electron",
-  homeDirectory: "/Users/alice",
+  homeDirectory: "/Users/user",
   platform: "linux",
   processArch: "arm64",
   appVersion: "1.2.3",

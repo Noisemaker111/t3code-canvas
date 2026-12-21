@@ -13,13 +13,13 @@ describe("resolveMarkdownLinkPresentation", () => {
 
   it("renders file URLs as basename pills with positions", () => {
     expect(
-      resolveMarkdownLinkPresentation("file:///Users/julius/project/src/main.ts#L42C7"),
+      resolveMarkdownLinkPresentation("file:///Users/runner/project/src/main.ts#L42C7"),
     ).toEqual({
       kind: "file",
-      href: "file:///Users/julius/project/src/main.ts#L42C7",
+      href: "file:///Users/runner/project/src/main.ts#L42C7",
       icon: "typescript",
       label: "main.ts:42:7",
-      path: "/Users/julius/project/src/main.ts",
+      path: "/Users/runner/project/src/main.ts",
       line: 42,
       column: 7,
     });

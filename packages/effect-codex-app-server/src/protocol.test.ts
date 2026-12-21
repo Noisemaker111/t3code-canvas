@@ -399,7 +399,7 @@ it.layer(NodeServices.layer)("effect-codex-app-server protocol", (it) => {
 
   it.effect("describes unroutable messages with safe structural diagnostics", () =>
     Effect.gen(function* () {
-      const secret = "codex-unroutable-secret-sentinel";
+      const secret = "codex-unroutable-secret-sentinel"; // public-leak: ok (synthetic test fixture)
       const { stdio, input } = yield* makeInMemoryStdio();
       const termination = yield* Deferred.make<CodexError.CodexAppServerError>();
       yield* CodexProtocol.makeCodexAppServerPatchedProtocol({

@@ -8,14 +8,14 @@ import {
 
 describe("rewriteMarkdownFileUriHref", () => {
   it("rewrites file uri hrefs into direct path hrefs", () => {
-    expect(rewriteMarkdownFileUriHref("file:///Users/julius/project/src/main.ts#L42")).toBe(
-      "/Users/julius/project/src/main.ts#L42",
+    expect(rewriteMarkdownFileUriHref("file:///Users/runner/project/src/main.ts#L42")).toBe(
+      "/Users/runner/project/src/main.ts#L42",
     );
   });
 
   it("preserves encoded octets so file paths are decoded only once later", () => {
-    expect(rewriteMarkdownFileUriHref("file:///Users/julius/project/file%2520name.md")).toBe(
-      "/Users/julius/project/file%2520name.md",
+    expect(rewriteMarkdownFileUriHref("file:///Users/runner/project/file%2520name.md")).toBe(
+      "/Users/runner/project/file%2520name.md",
     );
   });
 
@@ -36,32 +36,32 @@ describe("rewriteMarkdownFileUriHref", () => {
 
 describe("resolveMarkdownFileLinkTarget", () => {
   it("resolves absolute posix file paths", () => {
-    expect(resolveMarkdownFileLinkTarget("/Users/julius/project/AGENTS.md")).toBe(
-      "/Users/julius/project/AGENTS.md",
+    expect(resolveMarkdownFileLinkTarget("/Users/runner/project/AGENTS.md")).toBe(
+      "/Users/runner/project/AGENTS.md",
     );
   });
 
   it("resolves relative file paths against cwd", () => {
-    expect(resolveMarkdownFileLinkTarget("src/processRunner.ts:71", "/Users/julius/project")).toBe(
-      "/Users/julius/project/src/processRunner.ts:71",
+    expect(resolveMarkdownFileLinkTarget("src/processRunner.ts:71", "/Users/runner/project")).toBe(
+      "/Users/runner/project/src/processRunner.ts:71",
     );
   });
 
   it("does not treat filename line references as external schemes", () => {
-    expect(resolveMarkdownFileLinkTarget("script.ts:10", "/Users/julius/project")).toBe(
-      "/Users/julius/project/script.ts:10",
+    expect(resolveMarkdownFileLinkTarget("script.ts:10", "/Users/runner/project")).toBe(
+      "/Users/runner/project/script.ts:10",
     );
   });
 
   it("resolves bare file names against cwd", () => {
-    expect(resolveMarkdownFileLinkTarget("AGENTS.md", "/Users/julius/project")).toBe(
-      "/Users/julius/project/AGENTS.md",
+    expect(resolveMarkdownFileLinkTarget("AGENTS.md", "/Users/runner/project")).toBe(
+      "/Users/runner/project/AGENTS.md",
     );
   });
 
   it("maps #L line anchors to editor line suffixes", () => {
-    expect(resolveMarkdownFileLinkTarget("/Users/julius/project/src/main.ts#L42C7")).toBe(
-      "/Users/julius/project/src/main.ts:42:7",
+    expect(resolveMarkdownFileLinkTarget("/Users/runner/project/src/main.ts#L42C7")).toBe(
+      "/Users/runner/project/src/main.ts:42:7",
     );
   });
 
@@ -70,16 +70,16 @@ describe("resolveMarkdownFileLinkTarget", () => {
   });
 
   it("does not double-decode file URLs", () => {
-    expect(resolveMarkdownFileLinkTarget("file:///Users/julius/project/file%2520name.md")).toBe(
-      "/Users/julius/project/file%20name.md",
+    expect(resolveMarkdownFileLinkTarget("file:///Users/runner/project/file%2520name.md")).toBe(
+      "/Users/runner/project/file%20name.md",
     );
   });
 
   it("formats tooltip display paths relative to the cwd when possible", () => {
     expect(
       resolveMarkdownFileLinkMeta(
-        "file:///C:/Users/mike/dev-stuff/t3code/apps/web/src/session-logic.ts#L501",
-        "C:/Users/mike/dev-stuff/t3code",
+        "file:///C:/Users/user/dev-stuff/t3code/apps/web/src/session-logic.ts#L501",
+        "C:/Users/user/dev-stuff/t3code",
       ),
     ).toMatchObject({
       displayPath: "t3code/apps/web/src/session-logic.ts:501",
@@ -90,8 +90,8 @@ describe("resolveMarkdownFileLinkTarget", () => {
   it("formats tooltip display paths relative to the cwd for slash-prefixed windows paths", () => {
     expect(
       resolveMarkdownFileLinkMeta(
-        "/C:/Users/mike/dev-stuff/t3code/apps/web/src/components/chat/MessagesTimeline.virtualization.browser.tsx",
-        "C:/Users/mike/dev-stuff/t3code",
+        "/C:/Users/user/dev-stuff/t3code/apps/web/src/components/chat/MessagesTimeline.virtualization.browser.tsx",
+        "C:/Users/user/dev-stuff/t3code",
       ),
     ).toMatchObject({
       displayPath:

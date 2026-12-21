@@ -108,16 +108,16 @@ it("selects an explicit CI Android ABI without changing the local default", () =
 
 it("uses platform-correct default Android SDK roots", () => {
   assert.equal(
-    resolveAndroidSdkRoot({ HOME: "/Users/showcase" }, "darwin"),
-    "/Users/showcase/Library/Android/sdk",
+    resolveAndroidSdkRoot({ HOME: "/Users/username" }, "darwin"),
+    "/Users/username/Library/Android/sdk",
   );
   assert.equal(
-    resolveAndroidSdkRoot({ HOME: "/home/showcase" }, "linux"),
-    "/home/showcase/Android/Sdk",
+    resolveAndroidSdkRoot({ HOME: "/home/username" }, "linux"),
+    "/home/username/Android/Sdk",
   );
   assert.equal(
     resolveAndroidSdkRoot(
-      { HOME: "/home/showcase", ANDROID_SDK_ROOT: "/opt/android-sdk" },
+      { HOME: "/home/username", ANDROID_SDK_ROOT: "/opt/android-sdk" },
       "linux",
     ),
     "/opt/android-sdk",

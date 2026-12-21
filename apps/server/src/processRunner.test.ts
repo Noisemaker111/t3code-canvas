@@ -127,7 +127,7 @@ describe("runProcess", () => {
   it.effect("resolves and escapes Windows command shims before spawning", () => {
     const spawner = makeSpawner((command) =>
       Effect.sync(() => {
-        expect(command.command).toBe('^"C:\\Users\\tester\\AppData\\Roaming\\npm\\az.cmd^"');
+        expect(command.command).toBe('^"C:\\Users\\runner\\AppData\\Roaming\\npm\\az.cmd^"');
         expect(command.args).toEqual([
           '^"repos^"',
           '^"pr^"',
@@ -143,17 +143,17 @@ describe("runProcess", () => {
     return runWith(spawner)({
       command: "az",
       args: ["repos", "pr", "list", "--source-branch", "feature & release"],
-      env: { AZURE_CONFIG_DIR: "C:\\Users\\tester\\.azure" },
+      env: { AZURE_CONFIG_DIR: "C:\\Users\\runner\\.azure" },
     }).pipe(
       Effect.provideService(HostProcessPlatform, "win32"),
       Effect.provideService(HostProcessEnvironment, {
-        PATH: "C:\\Users\\tester\\AppData\\Roaming\\npm",
+        PATH: "C:\\Users\\runner\\AppData\\Roaming\\npm",
         PATHEXT: ".COM;.EXE;.BAT;.CMD",
       }),
       Effect.provideService(SpawnExecutableResolution, (_command, _platform, env) =>
-        env.PATH === "C:\\Users\\tester\\AppData\\Roaming\\npm" &&
-        env.AZURE_CONFIG_DIR === "C:\\Users\\tester\\.azure"
-          ? "C:\\Users\\tester\\AppData\\Roaming\\npm\\az.cmd"
+        env.PATH === "C:\\Users\\runner\\AppData\\Roaming\\npm" &&
+        env.AZURE_CONFIG_DIR === "C:\\Users\\runner\\.azure"
+          ? "C:\\Users\\runner\\AppData\\Roaming\\npm\\az.cmd"
           : undefined,
       ),
       Effect.map((result) => {

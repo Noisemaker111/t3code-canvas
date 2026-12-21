@@ -232,7 +232,7 @@ Use fragment tokens by default. Continue accepting `?token=` for compatibility.
 ### Tasks
 
 1. Detect Tailscale IPs from network interfaces:
-   - IPv4 `100.64.0.0/10`
+   - IPv4 `100.64.0.0/10` <!-- public-leak: ok (address range, not a host) -->
    - mark as `provider: "tailscale-ip"`
 2. Add optional desktop-side `tailscale status --json` discovery:
    - MagicDNS hostname

@@ -1034,7 +1034,7 @@ describe("PreviewOperationError", () => {
 
 describe("Preview automation diagnostics", () => {
   it("keeps browser exception detail out of structural diagnostics", () => {
-    const secret = "unrelated-browser-payload-secret";
+    const secret = "unrelated-browser-payload-secret"; // public-leak: ok (synthetic test fixture)
     const detail = "ReferenceError: missingValue is not defined";
     const cause = {
       text: "Uncaught Error",

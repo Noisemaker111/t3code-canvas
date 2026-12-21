@@ -131,7 +131,7 @@ describe("ProviderInstanceRegistryLive — multi-instance codex slice", () => {
           enabled: false,
           config: makeCodexConfig({
             binaryPath: "/opt/codex-personal/bin/codex",
-            homePath: "/home/julius/.codex_personal",
+            homePath: "/home/runner/.codex_personal",
             customModels: ["personal-preview"],
           }),
         },
@@ -141,7 +141,7 @@ describe("ProviderInstanceRegistryLive — multi-instance codex slice", () => {
           enabled: false,
           config: makeCodexConfig({
             binaryPath: "/opt/codex-work/bin/codex",
-            homePath: "/home/julius/.codex",
+            homePath: "/home/runner/.codex",
             customModels: ["work-preview"],
           }),
         },
@@ -177,14 +177,14 @@ describe("ProviderInstanceRegistryLive — multi-instance codex slice", () => {
       expect(personalSnapshot.driver).toBe(codexDriverKind);
       expect(personalSnapshot.enabled).toBe(false);
       expect(personalSnapshot.continuation?.groupKey).toBe(
-        codexHomeKey("/home/julius/.codex_personal"),
+        codexHomeKey("/home/runner/.codex_personal"),
       );
 
       const workSnapshot = yield* work!.snapshot.getSnapshot;
       expect(workSnapshot.instanceId).toBe(workId);
       expect(workSnapshot.driver).toBe(codexDriverKind);
       expect(workSnapshot.enabled).toBe(false);
-      expect(workSnapshot.continuation?.groupKey).toBe(codexHomeKey("/home/julius/.codex"));
+      expect(workSnapshot.continuation?.groupKey).toBe(codexHomeKey("/home/runner/.codex"));
 
       // Nothing goes to the unavailable bucket — both drivers are registered.
       const unavailable = yield* registry.listUnavailable;
@@ -275,14 +275,14 @@ describe("ProviderInstanceRegistryLive — all drivers slice", () => {
           driver: codexDriverKind,
           displayName: "Codex",
           enabled: false,
-          config: makeCodexConfig({ homePath: "/home/julius/.codex" }),
+          config: makeCodexConfig({ homePath: "/home/runner/.codex" }),
         },
         [claudeId]: {
           driver: claudeDriverKind,
           displayName: "Claude",
           enabled: false,
           config: makeClaudeConfig({
-            homePath: "/home/julius/.claude-work",
+            homePath: "/home/runner/.claude-work",
             launchArgs: "--verbose",
           }),
         },
@@ -381,14 +381,14 @@ describe("ProviderInstanceRegistryLive — all drivers slice", () => {
       expect(codexSnapshot.instanceId).toBe(codexId);
       expect(codexSnapshot.driver).toBe(codexDriverKind);
       expect(codexSnapshot.enabled).toBe(false);
-      expect(codexSnapshot.continuation?.groupKey).toBe(codexHomeKey("/home/julius/.codex"));
+      expect(codexSnapshot.continuation?.groupKey).toBe(codexHomeKey("/home/runner/.codex"));
 
       const claudeSnapshot = yield* claude!.snapshot.getSnapshot;
       expect(claudeSnapshot.instanceId).toBe(claudeId);
       expect(claudeSnapshot.driver).toBe(claudeDriverKind);
       expect(claudeSnapshot.enabled).toBe(false);
       expect(claudeSnapshot.continuation?.groupKey).toBe(
-        `claude:home:${NodePath.resolve("/home/julius/.claude-work")}`,
+        `claude:home:${NodePath.resolve("/home/runner/.claude-work")}`,
       );
 
       const cursorSnapshot = yield* cursor!.snapshot.getSnapshot;

@@ -456,7 +456,7 @@ it.effect(
                 enabled: true,
                 continuationIdentity: {
                   driverKind,
-                  continuationKey: "codex:/Users/example/.codex",
+                  continuationKey: "codex:/Users/runner/.codex",
                 },
               })
             : Effect.fail(unsupported()),
@@ -535,7 +535,7 @@ it.effect("ProviderServiceLive rejects new sessions for disabled custom instance
               enabled: false,
               continuationIdentity: {
                 driverKind,
-                continuationKey: "codex:/Users/example/.codex",
+                continuationKey: "codex:/Users/runner/.codex",
               },
             })
           : Effect.fail(unsupported()),

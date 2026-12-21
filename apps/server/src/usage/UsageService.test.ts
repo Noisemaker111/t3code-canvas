@@ -352,7 +352,7 @@ describe("UsageService", () => {
     const service = new UsageService({
       ...hermetic,
       cacheTtlMs: 0,
-      homeDir: "/home/t",
+      homeDir: "/home/me",
       readFile: async (path) => {
         const contents = files.get(path);
         if (contents === undefined) throw new Error("missing");
@@ -378,7 +378,7 @@ describe("UsageService", () => {
     });
 
     await service.setStoredCredential("cursor", "tok-123");
-    expect(files.get("/home/t/.t3code/usage-credentials.json")).toContain("tok-123");
+    expect(files.get("/home/me/.t3code/usage-credentials.json")).toContain("tok-123");
 
     const after = await service.credentialStatuses();
     expect(after.find((entry) => entry.providerId === "cursor")?.source).toBe("stored token");

@@ -134,12 +134,12 @@ describe("ssh tunnel scripts", () => {
 
   it("builds the remote t3 runner with a node script override", () => {
     const script = buildRemoteT3RunnerScript({
-      nodeScriptPath: "/Users/julius/Development/Work/codething-mvp/apps/server/dist/bin.mjs",
+      nodeScriptPath: "/Users/runner/Development/Work/codething-mvp/apps/server/dist/bin.mjs",
     });
 
     assert.include(
       script,
-      "T3_NODE_SCRIPT_PATH='/Users/julius/Development/Work/codething-mvp/apps/server/dist/bin.mjs'",
+      "T3_NODE_SCRIPT_PATH='/Users/runner/Development/Work/codething-mvp/apps/server/dist/bin.mjs'",
     );
     assert.include(script, 'exec node "$T3_NODE_SCRIPT_PATH" "$@"');
   });
@@ -148,7 +148,7 @@ describe("ssh tunnel scripts", () => {
     const target = {
       alias: "devbox",
       hostname: "devbox.example.com",
-      username: "julius",
+      username: "runner",
       port: 2222,
     } as const;
 
@@ -219,7 +219,7 @@ describe("ssh tunnel scripts", () => {
     const target = {
       alias: "devbox",
       hostname: "devbox.example.com",
-      username: "julius",
+      username: "runner",
       port: 2222,
     } as const;
     const spawner = ChildProcessSpawner.make(() =>
@@ -287,7 +287,7 @@ describe("ssh tunnel scripts", () => {
     const target = {
       alias: "devbox",
       hostname: "devbox.example.com",
-      username: "julius",
+      username: "runner",
       port: 2222,
     } as const;
     const spawner = ChildProcessSpawner.make(() =>
@@ -314,7 +314,7 @@ describe("ssh tunnel scripts", () => {
     const target = {
       alias: "devbox",
       hostname: "devbox.example.com",
-      username: "julius",
+      username: "runner",
       port: 2222,
     } as const;
     const spawner = ChildProcessSpawner.make(() =>
@@ -372,7 +372,7 @@ describe("ssh tunnel scripts", () => {
     const target = {
       alias: "devbox",
       hostname: "devbox.example.com",
-      username: "julius",
+      username: "runner",
       port: 2222,
     } as const;
 

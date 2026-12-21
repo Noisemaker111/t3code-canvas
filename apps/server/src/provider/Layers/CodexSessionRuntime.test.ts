@@ -64,7 +64,7 @@ function makeThreadOpenResponse(
 
 describe("buildTurnStartParams", () => {
   it("keeps invalid turn values only in the schema cause", () => {
-    const secret = "codex-turn-input-secret-sentinel";
+    const secret = "codex-turn-input-secret-sentinel"; // public-leak: ok (synthetic test fixture)
     const error = Effect.runSync(
       buildTurnStartParams({
         threadId: "provider-thread-1",

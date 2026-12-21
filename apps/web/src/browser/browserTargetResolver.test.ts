@@ -26,7 +26,7 @@ describe("browser target resolver", () => {
   });
 
   it("maps localhost URL navigation onto a remote Tailscale IPv4 host", async () => {
-    readPreparedConnection.mockReturnValue({ httpBaseUrl: "http://100.65.180.100:3773" });
+    readPreparedConnection.mockReturnValue({ httpBaseUrl: "http://100.65.180.100:3773" }); // public-leak: ok (tailnet address shape under test)
     const { resolveBrowserNavigationTarget } = await import("./browserTargetResolver");
     expect(
       resolveBrowserNavigationTarget(EnvironmentId.make("environment-1"), {
@@ -35,21 +35,21 @@ describe("browser target resolver", () => {
       }),
     ).toEqual({
       requestedUrl: "http://localhost:5173/dashboard?mode=test#results",
-      resolvedUrl: "http://100.65.180.100:5173/dashboard?mode=test#results",
+      resolvedUrl: "http://100.65.180.100:5173/dashboard?mode=test#results", // public-leak: ok (tailnet address shape under test)
       resolutionKind: "direct-private-network",
       environmentId: "environment-1",
     });
   });
 
   it("preserves URL credentials when mapping localhost onto a remote host", async () => {
-    readPreparedConnection.mockReturnValue({ httpBaseUrl: "http://100.65.180.100:3773" });
+    readPreparedConnection.mockReturnValue({ httpBaseUrl: "http://100.65.180.100:3773" }); // public-leak: ok (tailnet address shape under test)
     const { resolveBrowserNavigationTarget } = await import("./browserTargetResolver");
     expect(
       resolveBrowserNavigationTarget(EnvironmentId.make("environment-1"), {
         kind: "url",
-        url: "http://user:p%40ss@localhost:5173/dashboard",
+        url: "http://user:p%40ss@localhost:5173/dashboard", // public-leak: ok (synthetic test fixture)
       }).resolvedUrl,
-    ).toBe("http://user:p%40ss@100.65.180.100:5173/dashboard");
+    ).toBe("http://user:p%40ss@100.65.180.100:5173/dashboard"); // public-leak: ok (tailnet address shape under test)
   });
 
   it("maps credentialed localhost URLs onto private IPv6 hosts", async () => {
@@ -60,7 +60,7 @@ describe("browser target resolver", () => {
     expect(
       resolveBrowserNavigationTarget(EnvironmentId.make("environment-1"), {
         kind: "url",
-        url: "http://user:p%40ss@localhost:5173/dashboard?mode=test#results",
+        url: "http://user:p%40ss@localhost:5173/dashboard?mode=test#results", // public-leak: ok (synthetic test fixture)
       }).resolvedUrl,
     ).toBe("http://user:p%40ss@[fd7a:115c:a1e0::53]:5173/dashboard?mode=test#results");
   });

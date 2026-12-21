@@ -103,7 +103,7 @@ describe("DesktopShellEnvironment", () => {
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = {
         SHELL: "/bin/zsh",
-        PATH: "/Users/test/.local/bin:/usr/bin",
+        PATH: "/Users/user/.local/bin:/usr/bin",
       };
       const commands: ChildProcess.Command[] = [];
 
@@ -122,7 +122,7 @@ describe("DesktopShellEnvironment", () => {
 
       assert.equal(commands.length, 1);
       assert.equal(commands[0]?._tag === "StandardCommand" ? commands[0].command : "", "/bin/zsh");
-      assert.equal(env.PATH, "/opt/homebrew/bin:/usr/bin:/Users/test/.local/bin");
+      assert.equal(env.PATH, "/opt/homebrew/bin:/usr/bin:/Users/user/.local/bin");
       assert.equal(env.SSH_AUTH_SOCK, "/tmp/secretive.sock");
       assert.equal(env.HOMEBREW_PREFIX, "/opt/homebrew");
     }),
@@ -163,12 +163,12 @@ describe("DesktopShellEnvironment", () => {
         platform: "linux",
         handler: () =>
           envOutput({
-            PATH: "/home/linuxbrew/.linuxbrew/bin:/usr/bin",
+            PATH: "/home/linuxbrew/.linuxbrew/bin:/usr/bin", // public-leak: ok (standard Homebrew-on-Linux prefix, not a user home)
             SSH_AUTH_SOCK: "/tmp/secretive.sock",
           }),
       });
 
-      assert.equal(env.PATH, "/home/linuxbrew/.linuxbrew/bin:/usr/bin");
+      assert.equal(env.PATH, "/home/linuxbrew/.linuxbrew/bin:/usr/bin"); // public-leak: ok (standard Homebrew-on-Linux prefix, not a user home)
       assert.equal(env.SSH_AUTH_SOCK, "/tmp/secretive.sock");
     }),
   );
@@ -200,9 +200,9 @@ describe("DesktopShellEnvironment", () => {
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = {
         PATH: "C:\\Windows\\System32",
-        APPDATA: "C:\\Users\\testuser\\AppData\\Roaming",
-        LOCALAPPDATA: "C:\\Users\\testuser\\AppData\\Local",
-        USERPROFILE: "C:\\Users\\testuser",
+        APPDATA: "C:\\Users\\username\\AppData\\Roaming",
+        LOCALAPPDATA: "C:\\Users\\username\\AppData\\Local",
+        USERPROFILE: "C:\\Users\\username",
       };
 
       yield* runShellEnvironment({
@@ -214,8 +214,8 @@ describe("DesktopShellEnvironment", () => {
           return loadProfile
             ? envOutput({
                 PATH: "C:\\Profile\\Node;C:\\Windows\\System32",
-                FNM_DIR: "C:\\Users\\testuser\\AppData\\Roaming\\fnm",
-                FNM_MULTISHELL_PATH: "C:\\Users\\testuser\\AppData\\Local\\fnm_multishells\\123",
+                FNM_DIR: "C:\\Users\\username\\AppData\\Roaming\\fnm",
+                FNM_MULTISHELL_PATH: "C:\\Users\\username\\AppData\\Local\\fnm_multishells\\123",
               })
             : envOutput({ PATH: "C:\\Custom\\Bin;C:\\Windows\\System32" });
         },
@@ -226,19 +226,19 @@ describe("DesktopShellEnvironment", () => {
         [
           "C:\\Profile\\Node",
           "C:\\Windows\\System32",
-          "C:\\Users\\testuser\\AppData\\Roaming\\npm",
-          "C:\\Users\\testuser\\AppData\\Local\\Programs\\nodejs",
-          "C:\\Users\\testuser\\AppData\\Local\\Volta\\bin",
-          "C:\\Users\\testuser\\AppData\\Local\\pnpm",
-          "C:\\Users\\testuser\\.bun\\bin",
-          "C:\\Users\\testuser\\scoop\\shims",
+          "C:\\Users\\username\\AppData\\Roaming\\npm",
+          "C:\\Users\\username\\AppData\\Local\\Programs\\nodejs",
+          "C:\\Users\\username\\AppData\\Local\\Volta\\bin",
+          "C:\\Users\\username\\AppData\\Local\\pnpm",
+          "C:\\Users\\username\\.bun\\bin",
+          "C:\\Users\\username\\scoop\\shims",
           "C:\\Custom\\Bin",
         ].join(";"),
       );
-      assert.equal(env.FNM_DIR, "C:\\Users\\testuser\\AppData\\Roaming\\fnm");
+      assert.equal(env.FNM_DIR, "C:\\Users\\username\\AppData\\Roaming\\fnm");
       assert.equal(
         env.FNM_MULTISHELL_PATH,
-        "C:\\Users\\testuser\\AppData\\Local\\fnm_multishells\\123",
+        "C:\\Users\\username\\AppData\\Local\\fnm_multishells\\123",
       );
     }),
   );

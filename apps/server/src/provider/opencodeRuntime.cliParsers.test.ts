@@ -184,7 +184,7 @@ describe("parseAgentListCliOutput", () => {
       { permission: "*", action: "allow", pattern: "*" },
       {
         permission: "external_directory",
-        pattern: "C:\\Users\\test\\.local\\*",
+        pattern: "C:\\Users\\user\\.local\\*",
         action: "allow",
       },
       { permission: "read", pattern: "*.env", action: "ask" },

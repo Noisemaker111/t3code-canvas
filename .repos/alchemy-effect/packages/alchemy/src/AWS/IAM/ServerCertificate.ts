@@ -73,7 +73,7 @@ export interface ServerCertificate extends Resource<
  * const certificate = yield* ServerCertificate("ApiTlsCertificate", {
  *   certificateBody: "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----",
  *   privateKey: Redacted.make(
- *     "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----",
+ *     "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----", // public-leak: ok (doc placeholder)
  *   ),
  *   certificateChain: "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----",
  * });

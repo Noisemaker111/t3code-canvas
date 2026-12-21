@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 
 import { ClaudeExecutableFileCheck, resolveClaudeSdkExecutablePath } from "./ClaudeExecutable.ts";
 
-const NPM_DIR = "C:\\Users\\dev\\AppData\\Roaming\\npm";
+const NPM_DIR = "C:\\Users\\you\\AppData\\Roaming\\npm";
 const NPM_SHIM = `${NPM_DIR}\\claude.cmd`;
 const NPM_PACKAGE_EXE = `${NPM_DIR}\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe`;
 const NPM_PACKAGE_CLI = `${NPM_DIR}\\node_modules\\@anthropic-ai\\claude-code\\cli.js`;
@@ -39,7 +39,7 @@ describe("resolveClaudeSdkExecutablePath", () => {
 
   it.effect("returns the resolved absolute path for native Windows executables", () =>
     Effect.gen(function* () {
-      const nativeBinary = "C:\\Users\\dev\\.local\\bin\\claude.exe";
+      const nativeBinary = "C:\\Users\\you\\.local\\bin\\claude.exe";
       expect(
         yield* resolveClaudeSdkExecutablePath("claude", {}).pipe(
           withWindowsResolution({ resolvedCommand: nativeBinary }),

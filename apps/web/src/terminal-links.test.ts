@@ -56,8 +56,8 @@ describe("extractTerminalLinks", () => {
   });
 
   it("finds Windows absolute paths with forward slashes", () => {
-    const line = "see C:/Users/someone/project/src/file.ts:42 for details";
-    const path = "C:/Users/someone/project/src/file.ts:42";
+    const line = "see C:/Users/ubuntu/project/src/file.ts:42 for details";
+    const path = "C:/Users/ubuntu/project/src/file.ts:42";
     const start = line.indexOf(path);
     expect(extractTerminalLinks(line)).toEqual([
       {
@@ -180,21 +180,21 @@ describe("resolvePathLinkTarget", () => {
     expect(
       resolvePathLinkTarget(
         "src/components/ThreadTerminalDrawer.tsx:42:7",
-        "/Users/julius/project",
+        "/Users/runner/project",
       ),
-    ).toBe("/Users/julius/project/src/components/ThreadTerminalDrawer.tsx:42:7");
+    ).toBe("/Users/runner/project/src/components/ThreadTerminalDrawer.tsx:42:7");
   });
 
   it("keeps absolute paths unchanged", () => {
     expect(
-      resolvePathLinkTarget("/Users/julius/project/src/main.ts:12", "/Users/julius/project"),
-    ).toBe("/Users/julius/project/src/main.ts:12");
+      resolvePathLinkTarget("/Users/runner/project/src/main.ts:12", "/Users/runner/project"),
+    ).toBe("/Users/runner/project/src/main.ts:12");
   });
 
   it("keeps Windows absolute paths with forward slashes unchanged", () => {
     expect(
-      resolvePathLinkTarget("C:/Users/julius/project/src/main.ts:12", "C:\\Users\\julius\\project"),
-    ).toBe("C:/Users/julius/project/src/main.ts:12");
+      resolvePathLinkTarget("C:/Users/runner/project/src/main.ts:12", "C:\\Users\\runner\\project"),
+    ).toBe("C:/Users/runner/project/src/main.ts:12");
   });
 });
 

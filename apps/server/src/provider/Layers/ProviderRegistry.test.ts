@@ -317,7 +317,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, ServerSettingsModule.layerTest(), Te
                 skills: [
                   {
                     name: "github:gh-fix-ci",
-                    path: "/Users/test/.codex/skills/gh-fix-ci/SKILL.md",
+                    path: "/Users/user/.codex/skills/gh-fix-ci/SKILL.md",
                     enabled: true,
                     displayName: "CI Debug",
                     shortDescription: "Debug failing GitHub Actions checks",
@@ -344,7 +344,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, ServerSettingsModule.layerTest(), Te
           assert.deepStrictEqual(status.skills, [
             {
               name: "github:gh-fix-ci",
-              path: "/Users/test/.codex/skills/gh-fix-ci/SKILL.md",
+              path: "/Users/user/.codex/skills/gh-fix-ci/SKILL.md",
               enabled: true,
               displayName: "CI Debug",
               shortDescription: "Debug failing GitHub Actions checks",

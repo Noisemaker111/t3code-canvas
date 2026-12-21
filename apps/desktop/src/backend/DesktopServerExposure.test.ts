@@ -31,7 +31,7 @@ const lanNetworkInterfaces: DesktopNetworkInterfaces.NetworkInterfaces = {
 const tailnetNetworkInterfaces: DesktopNetworkInterfaces.NetworkInterfaces = {
   tailscale0: [
     {
-      address: "100.90.1.2",
+      address: "100.90.1.2", // public-leak: ok (tailnet address shape under test)
       family: "IPv4",
       internal: false,
     },
@@ -318,7 +318,7 @@ describe("DesktopServerExposure", () => {
         const endpoints = yield* serverExposure.getAdvertisedEndpoints;
         assert.deepEqual(
           endpoints.map((endpoint) => endpoint.httpBaseUrl),
-          ["http://127.0.0.1:4173/", "http://192.168.1.20:4173/", "http://100.90.1.2:4173/"],
+          ["http://127.0.0.1:4173/", "http://192.168.1.20:4173/", "http://100.90.1.2:4173/"], // public-leak: ok (tailnet address shape under test)
         );
       }),
     ),
@@ -421,7 +421,7 @@ describe("DesktopServerExposure", () => {
             description: "Reachable from devices on the same network.",
           },
           {
-            id: "manual:https://desktop.example.ts.net",
+            id: "manual:https://desktop.tailnet.example",
             label: "Custom HTTPS",
             provider: {
               id: "manual",
@@ -429,8 +429,8 @@ describe("DesktopServerExposure", () => {
               kind: "manual",
               isAddon: false,
             },
-            httpBaseUrl: "https://desktop.example.ts.net/",
-            wsBaseUrl: "wss://desktop.example.ts.net/",
+            httpBaseUrl: "https://desktop.tailnet.example/",
+            wsBaseUrl: "wss://desktop.tailnet.example/",
             reachability: "public",
             compatibility: {
               hostedHttpsApp: "compatible",
@@ -464,7 +464,7 @@ describe("DesktopServerExposure", () => {
       }),
       {
         T3CODE_DESKTOP_HTTPS_ENDPOINTS:
-          "https://desktop.example.ts.net,http://desktop.example.test:3773,not-a-url",
+          "https://desktop.tailnet.example,http://desktop.example.test:3773,not-a-url",
       },
     ),
   );

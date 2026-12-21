@@ -428,7 +428,7 @@ describe("MessagesTimeline", () => {
               "",
               "<terminal_context>",
               "- Terminal 1 lines 1-5:",
-              "  1 | julius@mac effect-http-ws-cli % bun i",
+              "  1 | user@mac effect-http-ws-cli % bun i",
               "  2 | bun install v1.3.9 (cf6cdbbb)",
               "</terminal_context>",
             ].join("\n"),
@@ -525,16 +525,16 @@ describe("MessagesTimeline", () => {
               createdAt: "2026-03-17T19:12:28.000Z",
               label: "Updated files",
               tone: "tool",
-              changedFiles: ["C:/Users/mike/dev-stuff/t3code/apps/web/src/session-logic.ts"],
+              changedFiles: ["C:/Users/user/dev-stuff/t3code/apps/web/src/session-logic.ts"],
             },
           },
         ]}
-        workspaceRoot="C:/Users/mike/dev-stuff/t3code"
+        workspaceRoot="C:/Users/user/dev-stuff/t3code"
       />,
     );
 
     expect(markup).toContain("t3code/apps/web/src/session-logic.ts");
-    expect(markup).not.toContain("C:/Users/mike/dev-stuff/t3code/apps/web/src/session-logic.ts");
+    expect(markup).not.toContain("C:/Users/user/dev-stuff/t3code/apps/web/src/session-logic.ts");
   });
 
   it("renders review comment contexts as structured cards instead of raw tags", async () => {

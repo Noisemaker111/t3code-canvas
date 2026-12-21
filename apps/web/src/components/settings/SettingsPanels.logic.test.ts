@@ -86,7 +86,7 @@ describe("buildProviderInstanceUpdatePatch", () => {
       driver: ProviderDriverKind.make("codex"),
       enabled: true,
       config: {
-        homePath: "/Users/example/.codex-personal",
+        homePath: "/Users/runner/.codex-personal",
       },
     } satisfies ProviderInstanceConfig;
 

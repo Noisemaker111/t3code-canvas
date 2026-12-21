@@ -9,7 +9,7 @@ if [ "$RUNTIME" = "node" ] && command -v bun >/dev/null 2>&1; then
   RUNTIME=bun
 fi
 if [ "$RUNTIME" = "bun" ]; then
-  exec bun "/Users/you/workspaces/alchemy-effect/packages/alchemy/bin/alchemy.ts" "$@"
+  exec bun "$(dirname "$0")/alchemy.ts" "$@"
 else
-  exec node "/Users/you/workspaces/alchemy-effect/packages/alchemy/bin/alchemy.js" "$@"
+  exec node "$(dirname "$0")/alchemy.js" "$@"
 fi

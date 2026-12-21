@@ -58,7 +58,7 @@ it.effect("stores only a token hash, resolves the bearer token, and revokes by t
 it.effect("builds MCP endpoints from the bound server host", () =>
   Effect.gen(function* () {
     const cases = [
-      ["100.64.0.40", "http://100.64.0.40:43123/mcp"],
+      ["192.0.2.40", "http://192.0.2.40:43123/mcp"],
       ["0.0.0.0", "http://127.0.0.1:43123/mcp"],
       ["localhost", "http://localhost:43123/mcp"],
       ["127.0.0.1", "http://127.0.0.1:43123/mcp"],

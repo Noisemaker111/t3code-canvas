@@ -16,7 +16,7 @@ const assertPemKeyPair = (attrs: {
   publicKey: string;
 }) => {
   const priv = Redacted.value(attrs.privateKey);
-  expect(priv).toMatch(/^-----BEGIN PRIVATE KEY-----/);
+  expect(priv).toMatch(/^-----BEGIN PRIVATE KEY-----/); // public-leak: ok (pattern under test)
   expect(priv).toMatch(/-----END PRIVATE KEY-----/);
   expect(attrs.publicKey).toMatch(/^-----BEGIN PUBLIC KEY-----/);
   expect(attrs.publicKey).toMatch(/-----END PUBLIC KEY-----/);

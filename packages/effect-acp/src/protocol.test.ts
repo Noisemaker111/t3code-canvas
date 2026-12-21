@@ -136,7 +136,7 @@ it.layer(NodeServices.layer)("effect-acp protocol", (it) => {
 
   it.effect("keeps invalid core notification values only in the schema cause", () =>
     Effect.gen(function* () {
-      const secret = "acp-core-notification-secret-sentinel";
+      const secret = "acp-core-notification-secret-sentinel"; // public-leak: ok (synthetic test fixture)
       const { stdio, input } = yield* makeInMemoryStdio();
       const termination = yield* Deferred.make<AcpError.AcpError>();
       yield* AcpProtocol.makeAcpPatchedProtocol({

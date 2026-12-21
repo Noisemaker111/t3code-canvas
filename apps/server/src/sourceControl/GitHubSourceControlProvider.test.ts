@@ -82,7 +82,7 @@ it.effect("adds safe request context while retaining GitHub CLI causes", () =>
     const error = yield* provider
       .getChangeRequest({
         cwd: "/repo",
-        reference: "https://user:secret@github.com/pingdotgg/t3code/pull/42?token=secret#diff",
+        reference: "https://user:secret@github.com/pingdotgg/t3code/pull/42?token=secret#diff", // public-leak: ok (synthetic test fixture)
       })
       .pipe(Effect.flip);
 

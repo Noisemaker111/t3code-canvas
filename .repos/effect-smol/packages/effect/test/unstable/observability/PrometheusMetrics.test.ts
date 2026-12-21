@@ -321,14 +321,14 @@ describe("PrometheusMetrics", () => {
         Effect.gen(function*() {
           const counter = Metric.counter("backslash_test", {
             description: "Test backslash escaping",
-            attributes: { path: "C:\\Users\\test" }
+            attributes: { path: "C:\\Users\\user" }
           })
 
           yield* Metric.update(counter, 1)
 
           const output = yield* PrometheusMetrics.format()
 
-          assert.include(output, "path=\"C:\\\\Users\\\\test\"")
+          assert.include(output, "path=\"C:\\\\Users\\\\user\"")
         }))
 
       it.effect("escapes special characters in HELP text", () =>

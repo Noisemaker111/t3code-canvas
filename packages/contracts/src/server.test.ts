@@ -57,7 +57,7 @@ describe("ServerProvider", () => {
     const parsed = decodeServerProvider({
       instanceId: "codex_personal",
       driver: "codex",
-      continuation: { groupKey: "codex:home:/Users/julius/.codex" },
+      continuation: { groupKey: "codex:home:/Users/runner/.codex" },
       enabled: true,
       installed: true,
       version: "1.0.0",
@@ -69,6 +69,6 @@ describe("ServerProvider", () => {
       models: [],
     });
 
-    expect(parsed.continuation?.groupKey).toBe("codex:home:/Users/julius/.codex");
+    expect(parsed.continuation?.groupKey).toBe("codex:home:/Users/runner/.codex");
   });
 });
