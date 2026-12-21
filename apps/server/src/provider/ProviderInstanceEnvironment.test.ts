@@ -27,7 +27,7 @@ describe("mergeProviderInstanceEnvironment", () => {
   });
 });
 
-const HOME = "/home/t3j";
+const HOME = "/home/user";
 
 /** Only the pasted-key store answers; every file source misses. */
 const storedKeys = (keys: Record<string, string>): Partial<ProviderCredentialContext> => ({

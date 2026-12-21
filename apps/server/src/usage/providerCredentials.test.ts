@@ -10,7 +10,7 @@ import {
   type ProviderCredentialContext,
 } from "./UsageService.ts";
 
-const HOME = "/home/t3j";
+const HOME = "/home/user";
 
 /** A context whose only readable files are the ones handed in. */
 const files = (

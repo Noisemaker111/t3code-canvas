@@ -32,8 +32,8 @@ describe("scanPath", () => {
 
 describe("scanContent", () => {
   it("finds a private key block and real token shapes", () => {
-    expect(scanContent("a.txt", "-----BEGIN OPENSSH PRIVATE KEY-----")).not.toBeNull();
-    expect(scanContent("a.txt", "AKIAIOSFODNN7EXAMPLE")).not.toBeNull();
+    expect(scanContent("a.txt", "-----BEGIN OPENSSH PRIVATE KEY-----")).not.toBeNull(); // public-leak: ok (synthetic scanner fixture)
+    expect(scanContent("a.txt", "AKIAIOSFODNN7EXAMPLE")).not.toBeNull(); // public-leak: ok (synthetic scanner fixture)
     expect(scanContent("a.txt", `ghp_${"a".repeat(36)}`)?.reason).toContain("GitHub token");
     expect(scanContent("a.txt", `sk-ant-${"x".repeat(24)}`)?.reason).toContain("Anthropic");
   });

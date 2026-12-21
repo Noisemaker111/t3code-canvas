@@ -35,3 +35,7 @@ node_modules/
 *.log
 .env*
 !.env.example
+
+# Local test-sandbox userdata (keys, logs, caches, state db); only its screenshots are kept
+.t3-prompt-history-verify/*
+!.t3-prompt-history-verify/shots/

@@ -40,14 +40,14 @@ describe("describeGitFailure", () => {
 describe("redactGitOutput", () => {
   it("removes credentials from a remote URL", () => {
     assert.equal(
-      redactGitOutput("remote: https://someone:ghp_abcdefghijklmnopqrst@github.com/o/r"),
+      redactGitOutput("remote: https://someone:ghp_abcdefghijklmnopqrst@github.com/o/r"), // public-leak: ok (synthetic redaction fixture)
       "remote: https://***@github.com/o/r",
     );
   });
 
   it("removes a bare token", () => {
     assert.equal(
-      redactGitOutput("bad credentials for github_pat_abcdefghijklmnopqrstuv"),
+      redactGitOutput("bad credentials for github_pat_abcdefghijklmnopqrstuv"), // public-leak: ok (synthetic redaction fixture)
       "bad credentials for ***",
     );
   });

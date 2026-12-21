@@ -11,10 +11,10 @@ import {
 /** In-memory stand-in for the credentials file, keyed by path like the real one. */
 const memoryIo = (seed?: string): StoredCredentialsIo & { readonly files: Map<string, string> } => {
   const files = new Map<string, string>();
-  if (seed !== undefined) files.set(storedCredentialsPath("/home/t3j"), seed);
+  if (seed !== undefined) files.set(storedCredentialsPath("/home/user"), seed);
   return {
     files,
-    homeDir: "/home/t3j",
+    homeDir: "/home/user",
     readFile: async (path) => {
       const contents = files.get(path);
       if (contents === undefined) throw new Error(`ENOENT: ${path}`);
@@ -33,7 +33,7 @@ describe("stored credentials", () => {
 
     await writeStoredCredential("openrouter", "  sk-or-test  ", io);
     expect(await readStoredCredential("openrouter", io)).toBe("sk-or-test");
-    expect(io.files.get(storedCredentialsPath("/home/t3j"))).toContain("sk-or-test");
+    expect(io.files.get(storedCredentialsPath("/home/user"))).toContain("sk-or-test");
 
     await writeStoredCredential("openrouter", null, io);
     expect(await readStoredCredential("openrouter", io)).toBeUndefined();
